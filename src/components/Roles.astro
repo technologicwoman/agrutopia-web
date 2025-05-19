@@ -1,0 +1,79 @@
+---
+// Import images
+import { Image } from 'astro:assets';
+import rabbitRoleImg from '../assets/images/guide-rabbit.png';
+import chickenRoleImg from '../assets/images/guide-chicken.png';
+import henRoleImg from '../assets/images/guide-hen.png';
+import guardianRoleImg from '../assets/images/guide-guardian.png';
+import cowRoleImg from '../assets/images/guide-cow.png';
+
+
+
+const guides = [
+  {
+    name: "LA VACA FUERTE",
+    englishName: "The Strong Cow",
+    description: "Una figura cálida y acogedora, con una presencia imponente y una sabiduría profunda.",
+    bgColor: "bg-dark-brown",
+    cardColor: "bg-dark-brown",
+    image: cowRoleImg
+  },
+  {
+    name: "EL CONEJO SABIO",
+    englishName: "The Wise Rabbit",
+    description: "Un mentor joven y perspicaz, conocido por sus ideas innovadoras y una percepción aguda.",
+    bgColor: "bg-rust",
+    cardColor: "bg-rust",
+    image: rabbitRoleImg
+  },
+  {
+    name: "LA POLLITA DULCE",
+    englishName: "The Sweet Chick",
+    description: "Un símbolo de cuidado y crecimiento, accesible y repleto de energía positiva.",
+    bgColor: "bg-light-brown",
+    cardColor: "bg-light-brown",
+    image: chickenRoleImg
+  },
+  {
+    name: "EL GALLITO VALIENTE",
+    englishName: "The Brave Rooster",
+    description: "Un líder enérgico cuya vitalidad inspira y guía a la comunidad al amanecer.",
+    bgColor: "bg-light-green",
+    cardColor: "bg-light-green",
+    image: henRoleImg
+  },
+  {
+    name: "EL GUARDIÁN DEL CACAO",
+    englishName: "The Guardian of Cacao",
+    description: "Un custodio cultural profundamente conectado con las ricas tradiciones del cacao de Colombia.",
+    bgColor: "bg-main-green",
+    cardColor: "bg-main-green",
+    image: guardianRoleImg
+  }
+];
+---
+
+<section id="roles" class="py-20 px-4 bg-light-yellow">
+  <div class="container mx-auto max-w-7xl">
+    <h2 class="text-5xl font-serif text-center text-main-green mb-16">Conoce a tus Guías</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      {guides.map(guide => (
+        <div class={`rounded-2xl overflow-hidden ${guide.bgColor} transition-transform hover:scale-105`}>
+          <div class="aspect-[3/4] relative">
+            <Image 
+              src={guide.image}
+              alt={guide.name}
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class={`${guide.cardColor} p-6 text-main-yellow`}>
+            <h3 class="font-serif text-xl font-bold mb-1">{guide.name}</h3>
+            <p class="text-sm mb-3 opacity-90">{guide.englishName}</p>
+            <p class="text-sm leading-relaxed">{guide.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

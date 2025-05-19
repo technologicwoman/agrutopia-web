@@ -1,0 +1,44 @@
+/****** Import custom fonts ******/
+/* Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/****** Import Tailwindcss ******/
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Boston Angel */
+@font-face {
+    font-family: 'Boston Angel';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../fonts/BostonAngelRegular.ttf') format('truetype');
+}
+
+/****** Theme Customization ******/
+@theme {
+    --color-main-green: #3A5430;
+    --color-light-green: #627A33;
+    --color-main-yellow: #FAC86B;
+    --color-light-yellow: #FDF6E7;
+    --color-rust: #9E3C0F;
+    --color-dark: #222D3E;
+    --color-white: #EFE5BC;
+    --color-dark-brown: #6e4319;
+    --color-light-brown: #93590e;
+    
+
+    --font-serif: 'Boston Angel', serif;
+    --font-sans-serif: 'Inter', sans-serif;
+}
+
+
+/****** Default Fonts ******/
+@layer base {
+    html {
+        font-family: var(--font-sans-serif);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-serif);
+    }
+}

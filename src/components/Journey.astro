@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import seedImage from '../assets/images/LVL-SEMILLA.png';
+import sproutImage from '../assets/images/LVL-BROTE.png';
+import bloomImage from '../assets/images/LVL-FLORECER.png';
+import harvestImage from '../assets/images/LVL-COSECHAR.png';
+
+
+---
+
+<section id="journey" class="py-20 px-4 bg-[#FDF6E7] relative">
+  <div class="container mx-auto max-w-6xl">
+    <h2 class="text-main-green text-5xl text-center font-serif mb-16">El Camino</h2>
+    
+    <div class="flex justify-between relative">
+      <!-- Progress Bar -->
+      <div class="w-1/4 sticky top-32 h-[70vh] flex items-center justify-center">
+        <div class="relative h-full w-1 bg-main-green/30">
+          <div class="progress-bar absolute top-0 w-1 bg-main-green transition-all duration-500" style="height: 0%"></div>
+          
+          <!-- Progress Dots -->
+          <div class="absolute -right-2 top-0 w-5 h-5 rounded-full border-2 border-main-green bg-main-yellow transition-all duration-300" data-active="true"></div>
+          <div class="absolute -right-2 top-1/3 w-5 h-5 rounded-full border-2 border-main-green bg-white transition-all duration-300"></div>
+          <div class="absolute -right-2 top-2/3 w-5 h-5 rounded-full border-2 border-main-green bg-white transition-all duration-300"></div>
+          <div class="absolute -right-2 bottom-0 w-5 h-5 rounded-full border-2 border-main-green bg-white transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Journey Content -->
+      <div class="w-3/4 space-y-24">
+        <!-- Nivel Semilla -->
+        <div class="flex items-start gap-8 journey-step opacity-0 transform translate-y-10 transition-all duration-500" data-step="1">
+          <div class="w-1/4">
+            <Image src={seedImage} alt="Seed Level" class="w-full rounded-lg" />
+          </div>
+          <div class="w-3/4">
+            <h3 class="text-main-green text-3xl font-serif mb-1">Nivel Semilla</h3>
+            <p class="text-main-green/80 text-xl mb-4">Seed Level</p>
+            <p class="text-main-green mb-6">
+              Introduce el primer paso del voluntario: una suave iniciación al mundo de Agrutopia. El texto describe recorridos de orientación, tareas básicas como alimentar animales y sesiones interactivas sobre leyendas locales.
+            </p>
+            <button class="bg-main-yellow hover:bg-light-yellow text-main-green px-6 py-2 rounded-full transition-colors">
+              Planta tu Semilla
+            </button>
+          </div>
+        </div>
+
+        <!-- Nivel Brote -->
+        <div class="flex items-start gap-8 journey-step opacity-0 transform translate-y-10 transition-all duration-500" data-step="2">
+          <div class="w-1/4">
+            <Image src={sproutImage} alt="Seed Level" class="w-full rounded-lg" />
+          </div>
+          <div class="w-3/4">
+            <h3 class="text-main-green text-3xl font-serif mb-1">Nivel Brote</h3>
+            <p class="text-main-green/80 text-xl mb-4">Sprout Level</p>
+            <p class="text-main-green mb-6">
+              Representa la fase de crecimiento: más experiencias prácticas, tareas en grupo y relatos culturales. La narrativa enfatiza el desarrollo personal y el vínculo comunitario.
+            </p>
+            <button class="bg-main-yellow hover:bg-light-yellow text-main-green px-6 py-2 rounded-full transition-colors">
+              Haz Brotar tu Potencial
+            </button>
+          </div>
+        </div>
+
+        <!-- Nivel Florecimiento -->
+        <div class="flex items-start gap-8 journey-step opacity-0 transform translate-y-10 transition-all duration-500" data-step="3">
+          <div class="w-1/4">
+            <Image src={bloomImage} alt="Seed Level" class="w-full rounded-lg" />
+          </div>
+          <div class="w-3/4">
+            <h3 class="text-main-green text-3xl font-serif mb-1">Nivel Florecimiento</h3>
+            <p class="text-main-green/80 text-xl mb-4">Bloom Level</p>
+            <p class="text-main-green mb-6">
+              Celebra al voluntario como un miembro integral de Agrutopia. La página detalla oportunidades de liderazgo, mentoría para nuevos miembros y talleres arraigados en prácticas indígenas.
+            </p>
+            <button class="bg-main-yellow hover:bg-light-yellow text-main-green px-6 py-2 rounded-full transition-colors">
+              Comparte tu Flor
+            </button>
+          </div>
+        </div>
+
+        <!-- Celebra la Cosecha -->
+        <div class="flex items-start gap-8 journey-step opacity-0 transform translate-y-10 transition-all duration-500" data-step="4">
+          <div class="w-1/4">
+            <Image src={harvestImage} alt="Seed Level" class="w-full rounded-lg" />
+          </div>
+          <div class="w-3/4">
+            <h3 class="text-main-green text-3xl font-serif mb-1">Celebra la Cosecha</h3>
+            <p class="text-main-green/80 text-xl mb-4">Harvest Level</p>
+            <p class="text-main-green mb-6">
+              La etapa final donde los voluntarios pueden celebrar sus logros y el crecimiento dentro de la comunidad.
+            </p>
+            <button class="bg-main-yellow hover:bg-light-yellow text-main-green px-6 py-2 rounded-full transition-colors">
+              Recoje los Frutos
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const updateProgress = () => {
+    const journeySteps = document.querySelectorAll('.journey-step');
+    const progressBar = document.querySelector('.progress-bar');
+    const progressDots = document.querySelectorAll('.progress-bar + div');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const step = entry.target.dataset.step;
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+          
+          // Update progress bar
+          const progress = ((parseInt(step) - 1) / (journeySteps.length - 1)) * 100;
+          if (progressBar) progressBar.style.height = `${progress}%`;
+          
+          // Update dots
+          progressDots.forEach((dot, index) => {
+            if (index < step) {
+              dot.classList.add('bg-main-yellow');
+              dot.classList.remove('bg-white');
+            }
+          });
+        }
+      });
+    }, {
+      threshold: 0.5,
+      rootMargin: '-100px'
+    });
+
+    journeySteps.forEach(step => observer.observe(step));
+  };
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', updateProgress);
+</script>

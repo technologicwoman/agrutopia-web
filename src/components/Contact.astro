@@ -1,0 +1,100 @@
+---
+const guideOptions = [
+  { value: "conejo", label: "El Conejo Sabio (The Wise Rabbit)" },
+  { value: "vaca", label: "La Vaca Fuerte (The Strong Cow)" },
+  { value: "gallito", label: "El Gallito Valiente (The Brave Rooster)" },
+  { value: "pollita", label: "La Pollita Dulce (The Sweet Chick)" },
+  { value: "guardian", label: "El Guardián del Cacao (The Guardian of Cacao)" }
+];
+---
+
+<section id="contact" class="min-h-screen relative py-20 px-4 bg-gradient-to-b to-main-yellow via-rust from-dark">
+  <div class="container mx-auto max-w-md">
+    <h2 class="text-5xl font-serif text-center text-main-yellow mb-8">Unete a esta utopia</h2>
+    
+    <div class="bg-dark/80 backdrop-blur-sm p-8 rounded-2xl shadow-xl">
+      <h3 class="text-3xl font-serif text-main-yellow mb-8 text-center">Inscribete</h3>
+      
+      <form id="contactForm" class="space-y-6">
+        <div>
+          <input
+            type="text"
+            name="name"
+            required
+            class="w-full bg-dark/50 text-main-yellow border border-main-yellow/20 rounded-lg px-4 py-3 focus:outline-none focus:border-main-yellow placeholder-main-yellow/50"
+            placeholder="Name"
+          />
+        </div>
+        
+        <div>
+          <input
+            type="email"
+            name="email"
+            required
+            class="w-full bg-dark/50 text-main-yellow border border-main-yellow/20 rounded-lg px-4 py-3 focus:outline-none focus:border-main-yellow placeholder-main-yellow/50"
+            placeholder="Email"
+          />
+        </div>
+        
+        <div>
+          <select
+            name="preferredGuide"
+            required
+            class="w-full bg-dark/50 text-main-yellow border border-main-yellow/20 rounded-lg px-4 py-3 focus:outline-none focus:border-main-yellow"
+          >
+            <option value="" disabled selected>Preferred Level or Guide Avatar</option>
+            {guideOptions.map(option => (
+              <option value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </div>
+        
+        <button
+          type="submit"
+          class="w-full bg-rust hover:bg-rust/80 text-main-yellow font-serif text-xl py-3 rounded-lg transition-colors duration-300"
+        >
+          Inicia Tu Viaje
+        </button>
+      </form>
+      
+      <blockquote class="mt-8 text-center italic text-main-yellow/80">
+        "Ser parte de Agrutopia ha sido una experiencia inolvidable!"
+        <footer class="mt-2 text-main-yellow/60">
+          — Laura, Voluntaria
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<script>
+const form = document.getElementById('contactForm');
+
+form?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const formData = new FormData(e.target as HTMLFormElement);
+  const data = Object.fromEntries(formData);
+  
+  try {
+    const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-email`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (response.ok) {
+      alert('Thank you for your interest! We will contact you soon.');
+      (e.target as HTMLFormElement).reset();
+    } else {
+      throw new Error('Failed to send message');
+    }
+  } catch (error) {
+    alert('Sorry, there was an error sending your message. Please try again later.');
+    console.error('Error:', error);
+  }
+});
+</script>
